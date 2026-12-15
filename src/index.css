@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #061325;
+  --color-navy-900: #0A1E38;
+  --color-navy-850: #0D2545;
+  --color-navy-800: #133159;
+  --color-navy-700: #1D4373;
+
+  --color-cobalt-700: #0043A8;
+  --color-cobalt-600: #0052CC;
+  --color-cobalt-500: #0066FF;
+  --color-cobalt-400: #3385FF;
+  --color-cobalt-50: #EDF4FF;
+
+  --color-cyan-400: #00D4FF;
+  --color-cyan-300: #5CE4FF;
+
+  --color-surface-50: #F7F9FC;
+  --color-surface-100: #EEF2F7;
+  --color-surface-200: #E2E8F0;
+
+  --color-ink-900: #0B192C;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+  --color-ink-500: #64748B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: var(--color-surface-50);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  a, button, input, select, textarea {
+    outline-color: var(--color-cobalt-500);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural blueprint grid for dark anchor bands */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle light editorial grid */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 25, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 25, 44, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
